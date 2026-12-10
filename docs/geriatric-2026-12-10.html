@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>老年憂鬱症文獻日報 &middot; 2026年12月10日</title>
+<meta name="description" content="2026年12月10日 老年憂鬱症文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #f6f1e8; --surface: #fffaf2; --line: #d8c5ab; --text: #2b2118; --muted: #766453; --accent: #8c4f2b; --accent-soft: #ead2bf; --card-bg: color-mix(in srgb, var(--surface) 92%, white); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: radial-gradient(circle at top, #fff6ea 0, var(--bg) 55%, #ead8c6 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(140,79,43,0.25); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid var(--line); color: var(--accent); }
+  .badge-count { background: rgba(140,79,43,0.06); border: 1px solid var(--line); color: var(--muted); }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(61,36,15,0.06); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(61,36,15,0.04); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: var(--accent); color: #fff7f0; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #5a7a3a; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(90,122,58,0.1); border-radius: 4px; }
+  .utility-mid { color: #9f7a2e; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(159,122,46,0.1); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(118,100,83,0.08); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(255,253,249,0.8); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff7f0; background: var(--accent); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(140,79,43,0.18); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 120px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #c47a4a); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(61,36,15,0.04); margin-bottom: 12px; }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(61,36,15,0.08); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  .footer-links { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 80px; font-size: 11px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">👴</div>
+    <div class="header-text">
+      <h1>老年憂鬱症文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月10日（週四）</span>
+        <span class="badge badge-count">📊 30 篇文獻</span>
+<span class="badge badge-source">Powered by PubMed + NVIDIA AI</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於老年憂鬱症的多維度研究，涵蓋從血管性病理與神經科學機制（如小腦、灰質異常）到數位健康與社會支持（如數位包容、自我效能）的干預策略。研究趨勢顯示學界正從單一藥物治療轉向整合性照護，特別重視功能獨立性、長期認知軌跡及免疫代謝機制。此外，非侵入性腦刺激與運動等非藥物療法的機制研究備受關注。</p>
+  </div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>非侵入性腦刺激治療老年憂鬱症的療效：系統性回顧與網絡螺旋分析</h3>
+          <p class="journal-source">Acta psychiatrica Scandinavica &middot; Efficacy of Non-Invasive Brain Stimulation on the Treatment of Late Life Depression: A Systematic Re</p>
+          <p>本研究透過系統性回顧與網絡螺旋分析，評估不同非侵入性腦刺激（NIBS）干預對 60 歲以上老年重度憂鬱症患者的相對療效，並提供治療排序，為臨床選擇適當的神經調節療法提供循證依據。</p>
+          <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">60歲以上老年重度憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">非侵入性腦刺激干預</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同NIBS療法之間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">憂鬱症狀改善與治療排序</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年憂鬱症</span><span class="tag">神經調節治療</span><span class="tag">網絡螺旋分析</span><span class="tag">非侵入性腦刺激</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42924478/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🔬</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>運動誘導的腦血流變化作為減輕憂鬱症的機制</h3>
+          <p class="journal-source">Exercise and sport sciences reviews &middot; Exercise-Induced Changes in Cerebral Blood Flow as a Mechanism for Reducing Depression.</p>
+          <p>本綜述提出運動透過改善腦血流（CBF）來緩解老年憂鬱症（LLD）的假設模型，強調腦血管病理在LLD中的角色，並呼籲未來研究驗證此機制以開發針對性干預措施。</p>
+          <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">運動干預</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無特定對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">腦血流改變與憂鬱症狀減輕</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">血管性憂鬱</span><span class="tag">運動與生活型態</span><span class="tag">神經科學</span><span class="tag">機制研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43002642/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>他汀藥物使用與老年憂鬱症的關聯：目標試驗模擬研究</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Statin use and depression in older adults: a target trial emulation with implication for prevention </p>
+          <p>該研究利用ASPREE試驗數據，評估他汀類藥物對老年人憂鬱症的預防與管理效果，並探討低度發炎及多基因風險評分的調節作用，以及藥物安全性。</p>
+          <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">70歲以上老年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">他汀類藥物使用</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">未使用他汀類藥物</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">憂鬱症發生率與長期管理</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">多重共病</span><span class="tag">老年憂鬱症</span><span class="tag">預防醫學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42982348/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>老年憂鬱症與合併輕度認知障礙的灰質異常：座標型元分析</h3>
+          <p class="journal-source">Cerebral cortex (New York, N.Y. : 1991) &middot; Gray matter abnormalities in late life depression with and without mild cognitive impairment.</p>
+          <p>透過27項Voxel-Based Morphometry研究的元分析，鑑別老年憂鬱症（LLD）與合併輕度認知障礙（MCI）的神經影像特徵，探討臨床異質性的大腦結構基礎。</p>
+          <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">老年憂鬱症患者（含與不含MCI）</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">灰質體積比較</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">健康對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">大腦灰質異常區域與神經標誌</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">失智症與認知</span><span class="tag">神經科學</span><span class="tag">老年憂鬱症</span><span class="tag">神經影像學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43138485/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-high">高實用性</span>
+          </div>
+          <h3>六年後老年憂鬱症成人認知、體能與社會功能軌跡</h3>
+          <p class="journal-source">Journal of affective disorders &middot; Six-year trajectories of cognitive, physical and social functioning in adults with late-life depress</p>
+          <p>本研究追蹤355名老年憂鬱症患者六年，識別其認知、體能及社會功能的變化軌跡，強調症狀改善後功能限制仍可能持續並增加復發風險。</p>
+          <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">60-90歲老年憂鬱症患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">六年縱向觀察</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">不同功能領域比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">認知、體能與社會功能軌跡</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">老年憂鬱症</span><span class="tag">長期照護</span><span class="tag">功能獨立性</span><span class="tag">縱向研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42716343/" target="_blank">閱讀原文 →</a>
+          </div>
+        </div></div>
+
+  <div class="section"><div class="section-title"><span class="section-icon">📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>自我評估的近視力與遠視力模式、視力變化與老年人功能獨立性喪失：ELSA縱向研究</h3>
+          <p class="journal-source">Archives of gerontology and geriatrics</p>
+          <p>探討近視與遠視障礙及視力變化與老年人功能獨立性喪失的關聯，提示視力健康對老年自理能力的重要影響。</p>
+          <div class="card-footer">
+            <span class="tag">功能獨立性</span><span class="tag">感官障礙</span><span class="tag">縱向研究</span><span class="tag">老年學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42810001/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌐</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Cumulative internet use, depression, and incident dementia in the United States, 2002-2021: Mediation analysis and population health projection.</h3>
+          <p class="journal-source">Psychiatry research</p>
+          <p>分析網路使用與痴呆症風險的關聯，並探討憂鬱症狀的中介作用，提供關於數位包容對認知健康影響的證據。</p>
+          <div class="card-footer">
+            <span class="tag">數位健康</span><span class="tag">失智症與認知</span><span class="tag">憂鬱症狀</span><span class="tag">人口健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42854510/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>憂鬱症狀、醫療照護利用與老年人死亡率：虛弱的調節作用</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>研究憂鬱症狀如何透過虛弱狀態影響醫療資源利用與死亡率，強調在老年照護中整合身心評估的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">多重共病</span><span class="tag">長期照護</span><span class="tag">虛弱</span><span class="tag">死亡率</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42849853/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中年及老年人憂鬱症狀群組軌跡模型的系統性回顧：生命歷程與健康生態整合視角</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>綜合分析憂鬱症狀隨時間的動態軌跡，探討生命歷程模式對憂鬱症發展與健康結果的影響。</p>
+          <div class="card-footer">
+            <span class="tag">篩檢與評估</span><span class="tag">生命歷程</span><span class="tag">軌跡分析</span><span class="tag">老年憂鬱症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43000071/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👂</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>與年齡相關聽力損失的生活體驗與聽力照護洞察：質性描述性研究</h3>
+          <p class="journal-source">International journal of qualitative studies on health and well-being</p>
+          <p>探討老年聽力損失如何導致社會孤立與憂鬱，並從患者視角提供改善聽力照護策略的建議。</p>
+          <div class="card-footer">
+            <span class="tag">社會孤立與孤獨</span><span class="tag">感官障礙</span><span class="tag">生活品質</span><span class="tag">質性研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41578969/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>免疫代謝憂鬱與老年電抽筋療法療效</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>檢查低度發炎與代謝異常特徵的免疫代謝憂鬱（IMD）如何影響老年人電抽筋療法（ECT）的療效。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">免疫機制</span><span class="tag">電抽筋療法</span><span class="tag">老年憂鬱症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132352/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>老年憂鬱症中的小腦：認知情感網路中被忽略的節點。範圍回顧</h3>
+          <p class="journal-source">Neuroscience and biobehavioral reviews</p>
+          <p>繪製小腦在老年憂鬱症中的神經影像證據，挑戰傳統僅關注大腦皮層的神經生物學模型。</p>
+          <div class="card-footer">
+            <span class="tag">神經科學</span><span class="tag">老年憂鬱症</span><span class="tag">認知情感網路</span><span class="tag">範圍回顧</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43144786/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>重度憂鬱症中抗憂鬱藥物對認知功能的影響：機制、臨床證據與精準治療意涵</h3>
+          <p class="journal-source">European journal of pharmacology</p>
+          <p>總結抗憂鬱藥物對認知功能的影響機制，並指出不同藥物（如西酞普蘭）在認知改善上的差異，為精準治療提供依據。</p>
+          <div class="card-footer">
+            <span class="tag">藥物治療</span><span class="tag">認知功能</span><span class="tag">精準醫療</span><span class="tag">抗憂鬱藥物</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42869167/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌟</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>老年人存在幸福感實踐：系統性回顧</h3>
+          <p class="journal-source">Journal of applied gerontology : the official journal of the Southern Gerontological Society</p>
+          <p>綜合分析針對老年人存在主義幸福感的干預措施，評估其對生命意義、死亡焦慮及孤獨感的影響。</p>
+          <div class="card-footer">
+            <span class="tag">心理治療</span><span class="tag">社會孤立與孤獨</span><span class="tag">存在主義</span><span class="tag">老年心理學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43137717/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💡</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>越南老年人憂鬱症預測因子與數位包容的中介角色：跨居住安排分析</h3>
+          <p class="journal-source">Journal of applied gerontology : the official journal of the Southern Gerontological Society</p>
+          <p>分析越南老年人憂鬱症的預測因子，並評估數位包容在居住安排與憂鬱症狀之間的中介效應。</p>
+          <div class="card-footer">
+            <span class="tag">社會孤立與孤獨</span><span class="tag">數位健康</span><span class="tag">居住安排</span><span class="tag">越南研究</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41543253/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📚</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神專科診所網路中症狀進度監測的相關因素：回顧性隊列研究</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>探討在實施自動化電子病歷工作流程後，影響精神專科診所完成標準化憂鬱與焦慮症狀監測的因素。</p>
+          <div class="card-footer">
+            <span class="tag">篩檢與評估</span><span class="tag">電子病歷</span><span class="tag">症狀監測</span><span class="tag">精神專科</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42800511/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👄</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>咀嚼困難是否與老年人虛弱相關，超越營養不良風險？橫斷面研究</h3>
+          <p class="journal-source">Nutrition (Burbank, Los Angeles County, Calif.)</p>
+          <p>檢查自報的咀嚼困難是否與虛弱相關，並區分營養不良風險與更廣泛的老年脆弱性。</p>
+          <div class="card-footer">
+            <span class="tag">多重共病</span><span class="tag">營養</span><span class="tag">虛弱</span><span class="tag">口腔健康</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43044446/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩸</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>社區居住老年人血清BDNF與S100B水平的關聯</h3>
+          <p class="journal-source">Biological research for nursing</p>
+          <p>檢查BDNF與S100B這兩種大腦健康生物標記物之間的關聯，以及它們與認知功能和憂鬱症的關係。</p>
+          <div class="card-footer">
+            <span class="tag">生物標記物</span><span class="tag">神經科學</span><span class="tag">認知功能</span><span class="tag">憂鬱症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42624658/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中年及老年人憂鬱症狀與認知不對稱軌跡：多國隊列研究</h3>
+          <p class="journal-source">Experimental gerontology</p>
+          <p>建立標準化的認知不對稱指標，並檢視憂鬱症狀與認知軌跡在四個國家隊列中的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">失智症與認知</span><span class="tag">認知不對稱</span><span class="tag">多國研究</span><span class="tag">軌跡分析</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43139245/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>經皮冠狀動脈介入治療後老年患者的電子健康素養特徵與憂鬱症狀：橫斷面關聯分析</h3>
+          <p class="journal-source">Journal of clinical nursing</p>
+          <p>探討心臟手術後老年患者的電子健康素養、社會支持與憂鬱症狀之間的關聯，並分析社會支持的中介效應。</p>
+          <div class="card-footer">
+            <span class="tag">電子健康素養</span><span class="tag">心血管疾病</span><span class="tag">社會支持</span><span class="tag">憂鬱症狀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43132526/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👨‍⚕️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>考慮針對老年憂鬱症治療與復發管理的協作照護</h3>
+          <p class="journal-source">The American journal of geriatric psychiatry : official journal of the American Association for Geriatric Psychiatry</p>
+          <p>討論協作照護模式在老年憂鬱症治療及預防復發中的應用價值與管理策略。</p>
+          <div class="card-footer">
+            <span class="tag">長期照護</span><span class="tag">協作照護</span><span class="tag">復發管理</span><span class="tag">老年精神科</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42982719/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🩺</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>精神-認知脆弱性與多重共病分層下ADL殘疾及死亡風險</h3>
+          <p class="journal-source">Journal of affective disorders</p>
+          <p>檢查憂鬱症狀與記憶表現不佳的單獨及聯合關聯，對後續ADL殘疾及死亡風險的影響。</p>
+          <div class="card-footer">
+            <span class="tag">多重共病</span><span class="tag">ADL殘疾</span><span class="tag">認知功能</span><span class="tag">死亡風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42925897/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>AI支援的階段適性心理教育資源部署於數位同儕支持中：回顧性觀察研究</h3>
+          <p class="journal-source">JMIR formative research</p>
+          <p>調查由AI支援的人類調控員根據過渡理論模型（TTM）階段提供的心理教育資源，對數位同儕支持用戶情感評分的影響。</p>
+          <div class="card-footer">
+            <span class="tag">數位健康</span><span class="tag">AI輔助</span><span class="tag">心理教育</span><span class="tag">同儕支持</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159347/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👴</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>收入充足性、居住安排與泰國農村老年農業工人的憂鬱症狀：橫斷面研究</h3>
+          <p class="journal-source">Preventive medicine</p>
+          <p>評估經濟、家庭與健康特徵對泰國農村老年農業工人憂鬱症狀的調整後關聯。</p>
+          <div class="card-footer">
+            <span class="tag">社會決定因素</span><span class="tag">農村老年</span><span class="tag">經濟壓力</span><span class="tag">憂鬱症狀</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43159914/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中年及老年人正向自我感知健康的相關因素：縱向分析</h3>
+          <p class="journal-source">Public health nursing (Boston, Mass.)</p>
+          <p>分析影響中年及老年人正向自我感知健康的社會人口與生物心理社會因素。</p>
+          <div class="card-footer">
+            <span class="tag">自我感知健康</span><span class="tag">生物心理社會模式</span><span class="tag">縱向研究</span><span class="tag">老年學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43156039/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📱</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>中年及老年人語言多樣性與憂鬱病史：跨平台計算語言學分析</h3>
+          <p class="journal-source">JMIR formative research</p>
+          <p>探討終身憂鬱病史是否與中年及老年人社群媒體語言的語言多樣性降低相關。</p>
+          <div class="card-footer">
+            <span class="tag">計算語言學</span><span class="tag">社群媒體</span><span class="tag">憂鬱病史</span><span class="tag">語言標記</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43148151/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>阿育吠陀製劑「Kalyanaka Ghrita」在輕度認知障礙中的作用：單一病人準隨機對照N-of-1試驗</h3>
+          <p class="journal-source">Journal of ethnopharmacology</p>
+          <p>評估傳統阿育吠陀製劑在單一輕度認知障礙患者中的療效與安全性，採用N-of-1試驗設計。</p>
+          <div class="card-footer">
+            <span class="tag">傳統醫學</span><span class="tag">輕度認知障礙</span><span class="tag">N-of-1試驗</span><span class="tag">草藥</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42331198/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧠</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Prognosis of late onset epilepsy: A retrospective longitudinal cohort study.</h3>
+          <p class="journal-source">Epilepsia</p>
+          <p>評估晚發癲癇患者的長期死亡率、合併症負擔及癲癇發作結果。</p>
+          <div class="card-footer">
+            <span class="tag">晚發癲癇</span><span class="tag">合併症</span><span class="tag">預後</span><span class="tag">神經科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43158571/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>人生目標與帶狀疱疹疫苗接種及感染</h3>
+          <p class="journal-source">Vaccine</p>
+          <p>探討人生目標感是否與老年人帶狀疱疹疫苗接種率及感染可能性相關。</p>
+          <div class="card-footer">
+            <span class="tag">心理資源</span><span class="tag">疫苗接種</span><span class="tag">帶狀疱疹</span><span class="tag">預防行為</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42879901/" target="_blank">PubMed →</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🦵</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>墨西哥裔美國老年人跌倒：十七年趨勢與相關因素</h3>
+          <p class="journal-source">Journal of applied gerontology : the official journal of the Southern Gerontological Society</p>
+          <p>檢視墨西哥裔美國老年人十七年的跌倒發生模式及其與人口、健康與心理因素的關聯。</p>
+          <div class="card-footer">
+            <span class="tag">跌倒預防</span><span class="tag">族群研究</span><span class="tag">縱向趨勢</span><span class="tag">老年安全</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41578969/" target="_blank">PubMed →</a>
+          </div>
+        </div></div>
+
+  <div class="topic-section section"><div class="section-title"><span class="section-icon">📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">老年憂鬱症</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">12</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">血管性憂鬱</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16.666666666666664%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">失智症與認知</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33.33333333333333%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">自殺防治</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16.666666666666664%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經科學</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:41.66666666666667%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">社會孤立與孤獨</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:33.33333333333333%"></div></div>
+              <span class="topic-count">4</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">長期照護</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">台灣研究</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">神經調節治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8.333333333333332%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">運動與生活型態</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:8.333333333333332%"></div></div>
+              <span class="topic-count">1</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">篩檢與評估</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:16.666666666666664%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">照護者負擔</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:0%"></div></div>
+              <span class="topic-count">0</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">多重共病</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:25%"></div></div>
+              <span class="topic-count">3</span>
+            </div></div>
+
+  <div class="keywords-section section"><div class="section-title"><span class="section-icon">🏷️</span>關鍵字</div><div class="keywords"><span class="keyword">老年憂鬱症</span><span class="keyword">神經調節</span><span class="keyword">血管性憂鬱</span><span class="keyword">數位包容</span><span class="keyword">認知功能</span><span class="keyword">長期照護</span><span class="keyword">生物標記物</span><span class="keyword">非侵入性腦刺激</span></div></div>
+
+  <div class="clinic-banner footer-links">
+    <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">🏥</span>
+      <span class="clinic-name">李政洋身心診所首頁</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">📬</span>
+      <span class="clinic-name">訂閱電子報</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+    <a href="https://buymeacoffee.com/CYlee" class="clinic-link" target="_blank" rel="noopener">
+      <span class="clinic-icon">☕</span>
+      <span class="clinic-name">Buy Me a Coffee</span>
+      <span class="clinic-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-super-vl-120b-a12b</span>
+    <span><a href="https://github.com/u8901006/elder-depression">GitHub</a> &middot; <a href="index.html">回首頁</a></span>
+  </footer>
+</div>
+</body>
+</html>
